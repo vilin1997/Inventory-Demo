@@ -102,7 +102,6 @@ function render() {
       ${renderTab('it', 'IT 维护')}
       ${renderTab('reservations', '锁定扣减')}
       ${renderTab('dashboard', '概览')}
-      ${renderTab('questions', '沟通问题')}
     </nav>
 
     <main>
@@ -110,7 +109,6 @@ function render() {
       ${ui.tab === 'it' ? renderItTab() : ''}
       ${ui.tab === 'reservations' ? renderReservationsTab() : ''}
       ${ui.tab === 'dashboard' ? renderDashboardTab() : ''}
-      ${ui.tab === 'questions' ? renderQuestionsTab() : ''}
     </main>
   `;
 }
@@ -580,35 +578,6 @@ function renderDashboardTile(label, value) {
       <span>${escapeHtml(label)}</span>
       <strong>${escapeHtml(value)}</strong>
     </div>
-  `;
-}
-
-function renderQuestionsTab() {
-  return `
-    <section class="workspace">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <p class="eyebrow">Discovery</p>
-            <h2>下次沟通问题</h2>
-          </div>
-          ${statusBadge('neutral', 'docs/discussion-questions.md')}
-        </div>
-        <div class="question-grid">
-          ${[
-            '客户查看库存后是否允许直接锁定？',
-            '软件物料是否按授权数量扣减？',
-            'SKU 是预先维护还是按配置实时生成？',
-            '客户是否能看到完整 BOM？',
-            '库存扣减发生在锁定、出库还是交付时？',
-            '后续交付周期按天数还是具体日期展示？'
-          ]
-            .map((question) => `<div class="question-item">${escapeHtml(question)}</div>`)
-            .join('')}
-        </div>
-        <p class="doc-link">完整记录见 docs/discussion-questions.md，README 会指向该文件。</p>
-      </div>
-    </section>
   `;
 }
 
