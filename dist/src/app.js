@@ -182,7 +182,7 @@ function renderCustomerTab(availability, validation) {
         </div>
 
         <div class="result-grid">
-          ${renderMetric('请求数量', ui.qty)}
+          ${renderMetric('需求数量', ui.qty)}
           ${renderMetric('可生产数量', numberLabel(availability.canBuild))}
           ${renderMetric('缺口物料', availability.shortages.length)}
           ${renderMetric('交付周期', '待确认')}
@@ -706,38 +706,48 @@ app.addEventListener('click', (event) => {
   }
 
   const action = target.dataset.action;
+  let shouldRender = false;
 
   if (action === 'change-tab') {
     ui.tab = target.dataset.tab;
+    shouldRender = true;
   }
 
   if (action === 'toggle-option') {
     handleToggleOption(target);
+    shouldRender = true;
   }
 
   if (action === 'reserve-current') {
     createReservation();
     ui.tab = 'reservations';
+    shouldRender = true;
   }
 
   if (action === 'reset-data') {
     state = createInitialState();
     saveState();
+    shouldRender = true;
   }
 
   if (action === 'release-reservation') {
     updateReservation(target.dataset.reservationId, 'release');
+    shouldRender = true;
   }
 
   if (action === 'consume-reservation') {
     updateReservation(target.dataset.reservationId, 'consume');
+    shouldRender = true;
   }
 
   if (action === 'open-bom') {
     target.closest('.panel').querySelector('.table-wrap')?.scrollIntoView({ behavior: 'smooth' });
+    shouldRender = false;
   }
 
-  render();
+  if (shouldRender) {
+    render();
+  }
 });
 
 app.addEventListener('input', (event) => {
